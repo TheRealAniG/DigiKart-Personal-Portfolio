@@ -2,8 +2,8 @@ project:
   type: website
 
 website:
-  title: "DigiKart"
-  description: "A joystick-controlled time-trial racing game built for Harvey Mudd College’s E155 Microprocessors course."
+  title: "DigiKart | Anirudh Gupta"
+  description: "Anirudh Gupta’s embedded systems and digital hardware project portfolio."
   navbar:
     background: "#103e34"
     foreground: "#ffffff"
@@ -11,13 +11,21 @@ website:
       - href: index.qmd
         text: Overview
       - href: design.qmd
-        text: Design
+        text: System Design
+      - href: contributions.qmd
+        text: My Contributions
       - href: results.qmd
         text: Results
+      - href: challenges.qmd
+        text: Challenges
       - href: media.qmd
         text: Media
       - href: team.qmd
-        text: Team
+        text: About Me
+
+  page-footer:
+    left: "Anirudh Gupta · Harvey Mudd College"
+    right: "DigiKart was developed with Thiven Anderson."
 
 format:
   html:

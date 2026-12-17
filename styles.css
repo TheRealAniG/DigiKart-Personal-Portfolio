@@ -162,3 +162,62 @@ main .table :is(td, th) { padding: .65rem .75rem; vertical-align: top; }
   .bom-table { overflow-x: auto; }
   .bom-table table { min-width: 32rem; }
 }
+
+
+/* Project overview and individual profile. */
+.project-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--track-line);
+  border-radius: .8rem;
+  background: #f0f5ef;
+}
+.project-copy p:last-child { margin-bottom: 0; }
+.project-hero figure { margin: 0; }
+.project-hero img { width: 100%; height: auto; border-radius: .5rem; }
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1.25rem 0 2rem;
+}
+.metric-card {
+  border: 1px solid var(--track-line);
+  border-top: 3px solid var(--track-green);
+  border-radius: .4rem;
+  padding: .9rem;
+  font-size: .9rem;
+  background: #fff;
+}
+.metric-card p { margin: 0; }
+.metric-card p + p { margin-top: .4rem; }
+.metric-value {
+  display: block;
+  font-size: clamp(1.1rem, 2.3vw, 1.55rem);
+  font-weight: 750;
+  color: var(--track-green);
+  font-variant-numeric: tabular-nums;
+}
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+.profile-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-inline: auto;
+}
+.profile-bio h2 { margin-top: 0; }
+@media (max-width: 768px) {
+  .project-hero, .profile-layout { grid-template-columns: 1fr; }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile-photo { max-width: 12rem; }
+}

@@ -1,40 +1,28 @@
 ---
-pagetitle: "About the Team"
+title: "About Me"
 toc: false
 ---
 
-::::: {.team-page}
+:::: {.profile-layout}
+<img class="profile-photo" src="images/anirudh-gupta.webp" alt="Anirudh Gupta outdoors in front of a forest">
 
-# About the Team {.team-title}
-
-:::: {.team-grid}
-
-::: {.team-member}
+::: {.profile-bio}
 ## Anirudh Gupta
 
-<img class="team-photo" src="images/anirudh-gupta.webp" alt="Anirudh Gupta outdoors in front of a forest">
+I am a senior engineering student at Harvey Mudd College with an emphasis in electrical and computer engineering. I am interested in embedded systems, digital hardware, electronics design, and hardware validation.
 
-Anirudh studies engineering at Harvey Mudd College. He found Microprocessor Systems his most challenging and rewarding course at Mudd. Building DigiKart taught him how embedded software and digital hardware work together, and he looks forward to applying those skills in his career.
+My engineering experience includes aerospace internships and hands-on projects that combine electrical hardware with software. At Blue Origin, I developed a modular radiation effects test system, gaining experience in component selection, PCB design, testing, and software integration. DigiKart gave me the opportunity to apply those system-level engineering skills to real-time embedded firmware and FPGA integration.
 
-Anirudh played for the Claremont-Mudd-Scripps men’s tennis team and spent several summers interning in aerospace. In his free time, he enjoys tennis, movies and TV shows, music, and trying new foods.
+I also competed for three years on the Claremont-Mudd-Scripps men's tennis team. I enjoy playing tennis, listening to music, watching movies, and exploring new food.
 
-[GitHub](https://github.com/TheRealAniG){.report-button aria-label="Anirudh Gupta on GitHub"} [LinkedIn](https://www.linkedin.com/in/anirudhgupta2/){.report-button aria-label="Anirudh Gupta on LinkedIn"}
+[LinkedIn](https://www.linkedin.com/in/anirudhgupta2/){.report-button} [GitHub](https://github.com/TheRealAniG){.report-button}
 :::
-
-::: {.team-member}
-## Thiven Anderson
-
-<img class="team-photo" src="images/headshot_2026.jpg" alt="Thiven Anderson">
-
-Thiven Anderson is a senior engineering major at Harvey Mudd College. He is particularly interested in embedded systems, electrical design, and controls. He enjoys building things that bring hardware and software together. Outside of engineering, he enjoys basketball, music, and playing racing and sports games against his friends.
-
-[GitHub](https://github.com/thivenanderson){.report-button aria-label="Thiven Anderson on GitHub"} [LinkedIn](https://www.linkedin.com/in/thiven-anderson-8b97b328b/){.report-button aria-label="Thiven Anderson on LinkedIn"}
-:::
-
 ::::
 
-:::::
+## Project collaborator
+
+DigiKart was developed jointly with [Thiven Anderson](https://github.com/thivenanderson), who focused on the FPGA rendering and display system. The original E155 project report documents our shared work. [Original project portfolio](https://github.com/TheRealAniG/E155-Project-Portfolio).
 
 ## Acknowledgments
 
-We’d like to thank Professors Spencer and Brake for their guidance and encouragement throughout the course. We’re grateful to Xavier Walter and Jacob Staimpel for helping us along the way, and to our TAs and fellow classmates for their support throughout the semester.
+I would like to thank Professors Spencer and Brake for their guidance throughout E155, Xavier Walter and Jacob Staimpel for their help, and the teaching assistants and classmates for their support.

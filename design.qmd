@@ -1,8 +1,8 @@
 ---
-title: "Design"
+title: "System Design"
 ---
 
-The STM32 calculates what happens on the track. The FPGA turns that game state into a picture, drawing each pixel as the monitor scans across the screen. [Browse the firmware and FPGA source](https://github.com/TheRealAniG/e155-final-project/tree/main)
+The system divides real-time control and video generation between an STM32 microcontroller and an iCE40UP5K FPGA. The MCU updates the game state at 1 kHz, while the FPGA renders pixels continuously at 24 MHz. [Browse the firmware and FPGA source](https://github.com/TheRealAniG/e155-final-project/tree/main)
 
 ## System block diagram
 
@@ -32,7 +32,7 @@ The VGA timing logic uses a 24 MHz pixel clock to scan an 800 × 525 frame with 
 
 The schematic shows the off-board wiring. The MCU and FPGA connect through the E155 development board. [Development board schematic (PDF)](https://hmc-e155.github.io/assets/doc/E155%20FA22%20Development%20Board%20Schematic.pdf)
 
-## New hardware
+## Hardware interfaces
 
 **Player controls.** A two-axis analog joystick and a thumb throttle are mounted in the control box. The joystick’s horizontal axis steers the car and selects tracks from the menu. Pressing the joystick closes an active-low brake switch. The thumb throttle sets acceleration. A resistor divider scales the throttle signal before it reaches the STM32, and a 1 µF capacitor filters the ADC input.
 

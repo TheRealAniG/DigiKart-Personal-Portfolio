@@ -1,56 +1,22 @@
 ---
 title: "DigiKart"
-subtitle: "Embedded systems and FPGA racing game"
 toc: false
 ---
 
-:::: {.project-hero}
-::: {.project-copy}
+::: {.overview-intro}
+<img class="overview-photo" src="images/home-screen.webp" alt="DigiKart home screen with Hairpin, Stepped, and Chicane in the track selector">
 
-**Anirudh Gupta** · Harvey Mudd College · E155 Microprocessors
+::: {.overview-abstract}
+## Abstract
 
-DigiKart is a physical, controller-based 2D racing game built from scratch using an STM32L432KC microcontroller, an iCE40UP5K FPGA, and a VGA monitor. Players steer with a joystick, accelerate with a thumb throttle, and compete against their fastest lap’s ghost on three selectable tracks.
+DigiKart is a 2D time-trial racing game developed by Anirudh Gupta and Thiven Anderson for the E155 Microprocessors course final project. Players steer with a joystick, control speed with an analog throttle, and race their fastest lap’s ghost on one of three tracks. An STM32L432KC microcontroller reads the controls, simulates vehicle motion, and times each lap. It sends track and race data over SPI to an iCE40UP5K FPGA, which renders the game on a 640 × 480 VGA display.
 
-I developed the project with Thiven Anderson, focusing primarily on the MCU firmware, real-time vehicle simulation, and MCU–FPGA integration. The system combines embedded C, custom digital logic, analog interfacing, and hardware validation.
-
-[My contributions](contributions.qmd){.report-button} [Watch the demo](media.qmd#demo-video){.report-link} [Source code](https://github.com/TheRealAniG/e155-final-project){.report-link}
-
+[Watch the demo](media.qmd#demo-video){.report-button} [Explore the design](design.qmd){.report-link}
+:::
 :::
 
-![DigiKart running on the VGA monitor with the controller and development electronics.](images/overall-setup.webp){.hero-image fig-alt="DigiKart racing game running on a VGA monitor next to a physical joystick and throttle controller."}
-::::
+## How to play
 
-:::: {.metric-grid}
-::: {.metric-card}
-[1 kHz]{.metric-value}
-
-Control sampling and physics update rate
-:::
-::: {.metric-card}
-[26.59 µs]{.metric-value}
-
-Longest measured physics calculation
-:::
-::: {.metric-card}
-[0]{.metric-value}
-
-Missed updates in a 60,000-update trial
-:::
-::: {.metric-card}
-[640 × 480]{.metric-value}
-
-VGA display at 57.14 Hz
-:::
-::::
-
-## How the system works
-
-![DigiKart system architecture.](images/system-block-diagram.webp){width="100%" fig-alt="Controller inputs connect to the STM32, which sends game state over SPI to an FPGA that renders VGA video."}
-
-The MCU handles input acquisition, vehicle dynamics, map geometry, race timing, and display packets. The FPGA renders the game through a four-stage pixel pipeline and a resistor DAC for analog VGA output. [Explore the system design](design.qmd).
-
-## Gameplay
-
-Choose Hairpin, Stepped, or Chicane with the joystick. Drive through the start line and checkpoints in order, then cross the finish line to record a lap. Subsequent attempts replay the fastest lap as a ghost and display checkpoint time differences.
-
-[See all measured results](results.qmd){.report-link} [Engineering challenges and lessons](challenges.qmd){.report-link}
+1. **Choose a track.** Move the joystick left or right to select Hairpin, Stepped, or Chicane. Press SW2 to load the track.
+2. **Drive a lap.** Squeeze the throttle to accelerate, steer with the joystick, and press the joystick to brake. Cross the checkered line to start the timer, pass the striped checkpoints in order, then cross the finish in the race direction.
+3. **Race your ghost.** On the next lap, the ghost replays your fastest run. Checkpoint splits show how far ahead or behind you are. Press SW2 to retry or SW3 to choose another track.

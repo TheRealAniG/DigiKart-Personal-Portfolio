@@ -47,9 +47,6 @@ The FPGA uses a 24 MHz pixel clock, 800 clocks per line, and 525 lines per frame
 
 ![Vertical sync (VSYNC). Each pulse marks one frame. The scope measured 57.140 Hz.](images/vsync-oscilloscope.png){width="100%" fig-alt="Oscilloscope display with repeating active-low vertical sync pulses and a frequency readout of 57.140 Hz."}
 
-
-The Lattice Radiant mapping report for the iCE40UP5K shows that the game used 4,889 of 5,280 four-input lookup tables (93%) and all eight DSP blocks. It used 2,049 of 5,280 slice registers, 10 of 30 embedded block RAMs, and one of four single-port RAM blocks. The routed design met its 24 MHz pixel-clock constraint with a reported minimum period of 41.422 ns against a 41.666 ns budget.
-
 ## Requirements and verification
 
 | Feature | Proposal target | Result |

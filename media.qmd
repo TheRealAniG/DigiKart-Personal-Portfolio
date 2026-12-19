@@ -1,19 +1,22 @@
 ---
 title: "Media"
 toc: false
+page-layout: full
 ---
 
 ## Demo video
 
 ```{=html}
-<iframe class="demo-player" src="https://drive.google.com/file/d/1QlmC4l_qDtUWVDelbHY8oV1P1PY31k13/preview" title="DigiKart gameplay demo" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+<div class="demo-frame">
+<iframe class="demo-player" src="https://drive.google.com/file/d/1Oy6tbmIcXmw16Rso2U3VpWJ1VcdxtWsV/preview" title="DigiKart hardware walkthrough and gameplay demo" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+</div>
 ```
 
-[Open the demo in Google Drive](https://drive.google.com/file/d/1QlmC4l_qDtUWVDelbHY8oV1P1PY31k13/view)
+[Open the video in Google Drive](https://drive.google.com/file/d/1Oy6tbmIcXmw16Rso2U3VpWJ1VcdxtWsV/view)
 
 ## Finished game
 
-![Overall setup — the track selector on the VGA monitor, with the controller and electronics on the bench.](images/overall-setup.webp){fig-alt="DigiKart running on a VGA monitor with the control box and electronics on the lab bench."}
+![Overall setup — the track selector on the VGA monitor, with the controller and electronics on the bench.](images/overall-setup.webp){width="100%" fig-alt="DigiKart running on a VGA monitor with the control box and electronics on the lab bench."}
 
 ::: {.game-gallery}
 ![Hardware — the development board, breadboard, and VGA connection.](images/hardware.webp){fig-alt="The E155 development board with the MCU and FPGA connected to the breadboard circuitry and VGA cable."}

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Design – DigiKart</title>
+<title>System Design – DigiKart | Anirudh Gupta</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-37b05429cfafae6811e26e03888181c7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-fcd64c91352b376c8d1254644778a5a7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -89,7 +89,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">DigiKart</span>
+    <span class="navbar-title">DigiKart | Anirudh Gupta</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -104,11 +104,19 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./design.html" aria-current="page"> 
-<span class="menu-text">Design</span></a>
+<span class="menu-text">System Design</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./contributions.html"> 
+<span class="menu-text">My Contributions</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./results.html"> 
 <span class="menu-text">Results</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./challenges.html"> 
+<span class="menu-text">Challenges</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./media.html"> 
@@ -116,7 +124,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./team.html"> 
-<span class="menu-text">Team</span></a>
+<span class="menu-text">About Me</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -141,7 +149,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#fpga-top-level-diagram" id="toc-fpga-top-level-diagram" class="nav-link" data-scroll-target="#fpga-top-level-diagram">FPGA top-level diagram</a></li>
   </ul></li>
   <li><a href="#hardware-schematic" id="toc-hardware-schematic" class="nav-link" data-scroll-target="#hardware-schematic">Hardware schematic</a></li>
-  <li><a href="#new-hardware" id="toc-new-hardware" class="nav-link" data-scroll-target="#new-hardware">New hardware</a></li>
+  <li><a href="#hardware-interfaces" id="toc-hardware-interfaces" class="nav-link" data-scroll-target="#hardware-interfaces">Hardware interfaces</a></li>
   <li><a href="#bill-of-materials" id="toc-bill-of-materials" class="nav-link" data-scroll-target="#bill-of-materials">Bill of materials</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
@@ -152,7 +160,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Design</h1>
+<h1 class="title">System Design</h1>
 </div>
 
 
@@ -169,7 +177,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>The STM32 calculates what happens on the track. The FPGA turns that game state into a picture, drawing each pixel as the monitor scans across the screen. <a href="https://github.com/TheRealAniG/e155-final-project/tree/main">Browse the firmware and FPGA source</a></p>
+<p>The system divides real-time control and video generation between an STM32 microcontroller and an iCE40UP5K FPGA. The MCU updates the game state at 1 kHz, while the FPGA renders pixels continuously at 24 MHz. <a href="https://github.com/TheRealAniG/e155-final-project/tree/main">Browse the firmware and FPGA source</a></p>
 <section id="system-block-diagram" class="level2">
 <h2 class="anchored" data-anchor-id="system-block-diagram">System block diagram</h2>
 <div class="quarto-figure quarto-figure-center">
@@ -209,8 +217,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p>The schematic shows the off-board wiring. The MCU and FPGA connect through the E155 development board. <a href="https://hmc-e155.github.io/assets/doc/E155%20FA22%20Development%20Board%20Schematic.pdf">Development board schematic (PDF)</a></p>
 </section>
-<section id="new-hardware" class="level2">
-<h2 class="anchored" data-anchor-id="new-hardware">New hardware</h2>
+<section id="hardware-interfaces" class="level2">
+<h2 class="anchored" data-anchor-id="hardware-interfaces">Hardware interfaces</h2>
 <p><strong>Player controls.</strong> A two-axis analog joystick and a thumb throttle are mounted in the control box. The joystick’s horizontal axis steers the car and selects tracks from the menu. Pressing the joystick closes an active-low brake switch. The thumb throttle sets acceleration. A resistor divider scales the throttle signal before it reaches the STM32, and a 1 µF capacitor filters the ADC input.</p>
 <p><strong>STM32 acquisition peripherals.</strong> TIM6 triggers a 12-bit ADC1 scan at 1 kHz. Each scan samples both joystick axes and the throttle. DMA transfers the three results into a circular buffer, which the firmware reads as it updates the car at 1 ms intervals.</p>
 <p><strong>FPGA and VGA interface.</strong> The FPGA uses an on-chip PLL to generate a 24 MHz pixel clock and on-chip single-port RAM (SPRAM) to store the selected track’s tiles. Custom VGA timing, graphics, and text logic produce the 640 × 480 display. A four-bit resistor DAC on each RGB channel converts the FPGA’s digital color outputs to analog VGA levels. Horizontal and vertical sync run on separate pins of the DE-15 connector.</p>
@@ -704,6 +712,19 @@ ul.task-list li input[type="checkbox"] {
   });
   </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Anirudh Gupta · Harvey Mudd College</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>DigiKart was developed with Thiven Anderson.</p>
+</div>
+  </div>
+</footer>
 <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;

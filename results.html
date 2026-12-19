@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Results – DigiKart</title>
+<title>Results – DigiKart | Anirudh Gupta</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-37b05429cfafae6811e26e03888181c7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-fcd64c91352b376c8d1254644778a5a7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -89,7 +89,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">DigiKart</span>
+    <span class="navbar-title">DigiKart | Anirudh Gupta</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -104,11 +104,19 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./design.html"> 
-<span class="menu-text">Design</span></a>
+<span class="menu-text">System Design</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./contributions.html"> 
+<span class="menu-text">My Contributions</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./results.html" aria-current="page"> 
 <span class="menu-text">Results</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./challenges.html"> 
+<span class="menu-text">Challenges</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./media.html"> 
@@ -116,7 +124,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./team.html"> 
-<span class="menu-text">Team</span></a>
+<span class="menu-text">About Me</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -135,7 +143,6 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#gameplay" id="toc-gameplay" class="nav-link active" data-scroll-target="#gameplay">Gameplay</a></li>
-  <li><a href="#specification-tracking" id="toc-specification-tracking" class="nav-link" data-scroll-target="#specification-tracking">Specification tracking</a></li>
   <li><a href="#mcu-timing-and-vehicle-motion" id="toc-mcu-timing-and-vehicle-motion" class="nav-link" data-scroll-target="#mcu-timing-and-vehicle-motion">MCU timing and vehicle motion</a></li>
   <li><a href="#fpga-simulation-waveforms" id="toc-fpga-simulation-waveforms" class="nav-link" data-scroll-target="#fpga-simulation-waveforms">FPGA simulation waveforms</a>
   <ul class="collapse">
@@ -143,7 +150,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#spi-track-selection" id="toc-spi-track-selection" class="nav-link" data-scroll-target="#spi-track-selection">SPI track selection</a></li>
   </ul></li>
   <li><a href="#vga-sync-timing" id="toc-vga-sync-timing" class="nav-link" data-scroll-target="#vga-sync-timing">VGA sync timing</a></li>
-  <li><a href="#fpga-resource-use" id="toc-fpga-resource-use" class="nav-link" data-scroll-target="#fpga-resource-use">FPGA resource use</a></li>
+  <li><a href="#requirements-and-verification" id="toc-requirements-and-verification" class="nav-link" data-scroll-target="#requirements-and-verification">Requirements and verification</a></li>
   </ul>
 </nav>
     </div>
@@ -173,79 +180,10 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="gameplay">Gameplay</h2>
 <p>During checkoff, players completed timed laps on all three tracks. Steering, throttle, and braking felt responsive, and the VGA image stayed stable throughout play. A lap counted only after the player passed every checkpoint in order and crossed the finish in the race direction. Finishing returned the car to the start. On the next attempt, players could race their fastest lap’s ghost and see time gained or lost at each checkpoint. <a href="./media.html#demo-video">Watch the gameplay demo</a></p>
 </section>
-<section id="specification-tracking" class="level2">
-<h2 class="anchored" data-anchor-id="specification-tracking">Specification tracking</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Feature</th>
-<th>Proposal target</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>VGA display</td>
-<td>640 × 480 at about 60 frames/s</td>
-<td>Stable 640 × 480 output at <strong>57.140 Hz</strong>. See <a href="#vga-sync-timing">VGA sync timing</a>.</td>
-</tr>
-<tr class="even">
-<td>Graphics</td>
-<td>Draw the track, a 32 × 32 car with eight headings, a lap counter, a timer, and the top three times</td>
-<td>The track, rotating 32 × 32 sprite, and timer appear during play. The final HUD omits the lap counter. See the leaderboard result below.</td>
-</tr>
-<tr class="odd">
-<td>Input sampling</td>
-<td>Sample both joystick axes and the throttle at 1 kHz</td>
-<td>Every 1 ms, TIM6 triggers an ADC scan and DMA stores all three readings.</td>
-</tr>
-<tr class="even">
-<td>Physics update rate</td>
-<td>Update at 1 kHz, finish each calculation within 0.5 ms, and miss no updates</td>
-<td>Across <strong>60,000 updates</strong>, the longest calculation took <strong>26.59 µs</strong>. No updates were missed.</td>
-</tr>
-<tr class="odd">
-<td>Responsiveness</td>
-<td>Show a visible response within 50 ms in each of 20 trials</td>
-<td>Players perceived no delay in more than 20 trials. Average latency was estimated at <strong>27 ms</strong>. Individual response times were not measured.</td>
-</tr>
-<tr class="even">
-<td>Vehicle motion</td>
-<td>Steer, accelerate, coast to a stop, and enforce a speed limit in every direction</td>
-<td>The joystick steers and brakes. The throttle controls acceleration. Releasing it slows the car to a stop, and the speed limit holds at every heading.</td>
-</tr>
-<tr class="odd">
-<td>Physics accuracy</td>
-<td>Keep position and speed errors within 1% of full scale in one-second straight-line tests</td>
-<td>From rest, the simulation reached <strong>50.050 px</strong> and <strong>99.999 px/s</strong> (predicted: 50.000 px and 100.000 px/s). Braking from top speed took <strong>70.219 px</strong> (predicted: 70.313 px).</td>
-</tr>
-<tr class="even">
-<td>Wall collisions</td>
-<td>Block travel through walls and corners and reduce speed by at least half on impact</td>
-<td>When the car’s 12 × 12-pixel collision area hits a wall, the MCU restores its last valid position and sets its speed to zero.</td>
-</tr>
-<tr class="odd">
-<td>Lap validation</td>
-<td>Count a lap only after all checkpoints and a finish crossing</td>
-<td>The game checks crossing order and direction. A valid finish records the lap and returns the car to its starting position.</td>
-</tr>
-<tr class="even">
-<td>Lap timer</td>
-<td>Display tenths of a second and keep error within 0.2 s over 60 s</td>
-<td>The MCU counts milliseconds and the HUD displays hundredths of a second. The checkoff did not quantify drift over 60 s.</td>
-</tr>
-<tr class="odd">
-<td>Leaderboard</td>
-<td>Rank the three fastest laps</td>
-<td>We chose a single-lap time trial. The HUD shows the last and best times, and the fastest lap supplies the ghost and reference splits.</td>
-</tr>
-</tbody>
-</table>
-</section>
 <section id="mcu-timing-and-vehicle-motion" class="level2">
 <h2 class="anchored" data-anchor-id="mcu-timing-and-vehicle-motion">MCU timing and vehicle motion</h2>
 <p>Across 60,000 gameplay updates, the MCU missed zero updates. The slowest physics calculation took <strong>26.59 µs</strong>, about 5.3% of its 500 µs budget. The firmware sends a display update roughly every 16 ms, and the monitor begins a new frame about every 17.5 ms. The physics measurement covers only one part of the delay a player experiences between moving the joystick and seeing the car turn.</p>
-<p>We checked straight-line motion against the analytical solution. After one second at full throttle from rest, the simulated car traveled 0.050 pixels farther than predicted. In the braking test, it stopped 0.094 pixels short of the predicted distance. Both distance errors fell within the 1% target.</p>
+<p>We checked straight-line motion against the analytical solution. After one second at full throttle from rest, the simulated car traveled 0.050 pixels farther than predicted. In the braking test, it stopped 0.094 pixels short of the predicted distance. The relative distance errors were 0.10% and 0.13%, respectively.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -344,9 +282,74 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 </section>
-<section id="fpga-resource-use" class="level2">
-<h2 class="anchored" data-anchor-id="fpga-resource-use">FPGA resource use</h2>
-<p>The Lattice Radiant mapping report for the iCE40UP5K shows that the game used 4,889 of 5,280 four-input lookup tables (93%) and all eight DSP blocks. It used 2,049 of 5,280 slice registers, 10 of 30 embedded block RAMs, and one of four single-port RAM blocks. The routed design met its 24 MHz pixel-clock constraint with a reported minimum period of 41.422 ns against a 41.666 ns budget.</p>
+<section id="requirements-and-verification" class="level2">
+<h2 class="anchored" data-anchor-id="requirements-and-verification">Requirements and verification</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Proposal target</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VGA display</td>
+<td>640 × 480 at about 60 frames/s</td>
+<td>Stable 640 × 480 output at <strong>57.140 Hz</strong>. See <a href="#vga-sync-timing">VGA sync timing</a>.</td>
+</tr>
+<tr class="even">
+<td>Graphics</td>
+<td>Draw the track, a 32 × 32 car with eight headings, a lap counter, a timer, and the top three times</td>
+<td>The track, rotating 32 × 32 sprite, and timer appear during play. The final HUD omits the lap counter. See the leaderboard result below.</td>
+</tr>
+<tr class="odd">
+<td>Input sampling</td>
+<td>Sample both joystick axes and the throttle at 1 kHz</td>
+<td>Every 1 ms, TIM6 triggers an ADC scan and DMA stores all three readings.</td>
+</tr>
+<tr class="even">
+<td>Physics update rate</td>
+<td>Update at 1 kHz, finish each calculation within 0.5 ms, and miss no updates</td>
+<td>Across <strong>60,000 updates</strong>, the longest calculation took <strong>26.59 µs</strong>. No updates were missed.</td>
+</tr>
+<tr class="odd">
+<td>Responsiveness</td>
+<td>Show a visible response within 50 ms in each of 20 trials</td>
+<td>Players perceived no delay in more than 20 trials. Average latency was estimated at <strong>27 ms</strong>. Individual response times were not measured.</td>
+</tr>
+<tr class="even">
+<td>Vehicle motion</td>
+<td>Steer, accelerate, coast to a stop, and enforce a speed limit in every direction</td>
+<td>The joystick steers and brakes. The throttle controls acceleration. Releasing it slows the car to a stop, and the speed limit holds at every heading.</td>
+</tr>
+<tr class="odd">
+<td>Physics accuracy</td>
+<td>Keep position and speed errors within 1% of full scale in one-second straight-line tests</td>
+<td>From rest, the simulation reached <strong>50.050 px</strong> and <strong>99.999 px/s</strong> (predicted: 50.000 px and 100.000 px/s). Braking from top speed took <strong>70.219 px</strong> (predicted: 70.313 px).</td>
+</tr>
+<tr class="even">
+<td>Wall collisions</td>
+<td>Block travel through walls and corners and reduce speed by at least half on impact</td>
+<td>When the car’s 12 × 12-pixel collision area hits a wall, the MCU restores its last valid position and sets its speed to zero.</td>
+</tr>
+<tr class="odd">
+<td>Lap validation</td>
+<td>Count a lap only after all checkpoints and a finish crossing</td>
+<td>The game checks crossing order and direction. A valid finish records the lap and returns the car to its starting position.</td>
+</tr>
+<tr class="even">
+<td>Lap timer</td>
+<td>Display tenths of a second and keep error within 0.2 s over 60 s</td>
+<td>The MCU counts milliseconds and the HUD displays hundredths of a second. The checkoff did not quantify drift over 60 s.</td>
+</tr>
+<tr class="odd">
+<td>Leaderboard</td>
+<td>Rank the three fastest laps</td>
+<td>We chose a single-lap time trial. The HUD shows the last and best times, and the fastest lap supplies the ghost and reference splits.</td>
+</tr>
+</tbody>
+</table>
 
 
 </section>
@@ -753,6 +756,19 @@ ul.task-list li input[type="checkbox"] {
   });
   </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Anirudh Gupta · Harvey Mudd College</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>DigiKart was developed with Thiven Anderson.</p>
+</div>
+  </div>
+</footer>
 <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;

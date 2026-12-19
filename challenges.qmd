@@ -2,42 +2,30 @@
 title: "Engineering Challenges & Lessons"
 ---
 
-## Balancing simulation and display timing
+## Engineering Challenges
 
-**Challenge.** The vehicle needs frequent motion calculations for responsive controls, but the FPGA only presents a new frame approximately every 17.5 ms. Transferring display state on every physics tick would increase communication overhead.
+### MCU–FPGA Communication
 
-**Approach.** The MCU runs the physics at a fixed 1 ms timestep and publishes display data every 16 ticks. The FPGA handles the display independently and synchronizes visible state changes to vertical blanking.
+One of our biggest challenges was developing a reliable SPI communication protocol between the MCU and FPGA. The system needed to handle several types of messages, ranging from small vehicle state updates to large track uploads. We developed a structured packet protocol with command identifiers, divided track data into smaller transactions, and implemented CRC error checking, acknowledgments, and retries to ensure reliable communication.
 
-**Result.** The longest measured physics update took 26.59 µs, well within the 500 µs calculation budget. A 60,000-update gameplay trial recorded no missed updates.
+### Throttle Signal Noise
 
-## Making analog controls usable
+Noise on the analog throttle signal was a challenge for maintaining consistent vehicle acceleration. We implemented an RC low-pass filter to attenuate high-frequency noise before the signal reached the ADC. We also calibrated and normalized the ADC readings in software to improve the consistency of the throttle response.
 
-**Challenge.** The joystick and thumb throttle have different voltage ranges, and small variations near the joystick center can cause unwanted steering.
+### Ghost Car Implementation
 
-**Approach.** I used a timer-triggered ADC scan with circular DMA, normalized the raw values using the calibrated ranges, and added a centered dead zone. A resistor divider and capacitor condition the throttle signal before conversion.
+Implementing the ghost car required recording and replaying an entire lap while working within the MCU's limited memory. We addressed this by storing the vehicle's position and heading at fixed time intervals and interpolating between samples during playback. For longer laps, we dynamically reduced the sampling frequency of the stored recording to prevent memory overflow while preserving the trajectory.
 
-**Lesson.** Digital processing and analog input conditioning both matter for consistent controller behavior.
+## Future Improvements
 
-## Keeping the MCU and FPGA synchronized
+### Hardware Integration
 
-**Challenge.** The FPGA must receive an entire track and its gate metadata reliably before displaying it. A partial or corrupted transfer could produce an inconsistent game state.
+With the project's primary emphasis on embedded C and FPGA programming, we used a breadboard-based hardware implementation. A future revision could improve the wiring organization and consolidate the external circuitry onto a custom PCB, producing a more compact, reliable, and professional system.
 
-**Approach.** The joint communication design uses explicit map commands, CRC-16 checks, status acknowledgment, and retry logic. The FPGA verifies the uploaded map before exposing it to the renderer. The firmware sends compact live state packets during play.
+### Controller Ergonomics
 
-**Lesson.** A clearly defined interface and observable status make debugging across hardware and software boundaries much easier.
+The current braking mechanism requires the player to press down on the joystick while steering, which can be awkward during gameplay. A dedicated brake button or separate analog brake control would make the controller more intuitive and comfortable to use.
 
-## Vehicle collisions and lap validation
+### Vehicle Physics
 
-**Challenge.** A car can hit the corner of a wall, cut through checkpoints, or cross a finish line in the wrong direction.
-
-**Approach.** The physics checks a footprint instead of a single center point. Each gate test verifies crossing direction and interpolates the point of intersection along the gate. The race logic requires checkpoints in order.
-
-**Lesson.** Explicit geometric and state-transition checks are essential when converting gameplay rules into reliable embedded software.
-
-## What I would improve next
-
-- **End-to-end latency measurement.** Instrument the MCU input event with a GPIO pulse and monitor the corresponding screen change with a photodiode. This would quantify worst-case input-to-display delay instead of relying on estimates from gameplay.
-- **Timing verification.** Log update intervals and missed ticks during finish-line events, retries, and long ghost recordings. Measure timer drift over a full 60-second run.
-- **Automated firmware tests.** Expand host-side tests for steering, terrain transitions, wall corners, gate direction, and malformed packets.
-- **Hardware integration.** Replace the breadboard with a compact PCB containing the controller interfaces, input conditioning, and VGA resistor DAC.
-- **FPGA headroom.** Explore lower-cost sprite rendering and resource sharing. The current FPGA uses 93% of its lookup tables and all eight DSP blocks, limiting room for new features.
+The current collision model stops the vehicle when it encounters a wall. A more realistic model could account for the angle of impact, reduce the vehicle's speed, and allow it to slide along the wall. This would produce smoother collisions and a more realistic driving experience.

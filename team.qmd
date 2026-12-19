@@ -21,7 +21,7 @@ I also competed for three years on the Claremont-Mudd-Scripps men's tennis team.
 
 ## Project collaborator
 
-DigiKart was developed jointly with [Thiven Anderson](https://github.com/thivenanderson), who focused on the FPGA rendering and display system. The original E155 project report documents our shared work. [Original project portfolio](https://therealanig.github.io/E155-Project-Portfolio/).
+DigiKart was developed jointly with [Thiven Anderson](https://www.linkedin.com/in/thiven-anderson-8b97b328b/), who focused on the FPGA rendering and display system. The original E155 project report documents our shared work. [Original project portfolio](https://therealanig.github.io/E155-Project-Portfolio/).
 
 ## Acknowledgments
 

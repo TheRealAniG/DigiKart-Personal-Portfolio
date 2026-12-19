@@ -1,26 +1,5 @@
 [
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "DigiKart",
-    "section": "",
-    "text": "DigiKart is a 2D time-trial racing game developed over six weeks by Anirudh Gupta and Thiven Anderson as their final project for the E155 Microprocessors course. Players steer with a joystick, control speed with an analog throttle, and race their fastest lap’s ghost on one of three tracks. An STM32L432KC microcontroller reads the controls, simulates vehicle motion, and times each lap. It sends track and race data over SPI to an iCE40UP5K FPGA, which renders the game on a 640 × 480 VGA display.\nWatch the demo Explore the design"
-  },
-  {
-    "objectID": "index.html#abstract",
-    "href": "index.html#abstract",
-    "title": "DigiKart",
-    "section": "",
-    "text": "DigiKart is a 2D time-trial racing game developed over six weeks by Anirudh Gupta and Thiven Anderson as their final project for the E155 Microprocessors course. Players steer with a joystick, control speed with an analog throttle, and race their fastest lap’s ghost on one of three tracks. An STM32L432KC microcontroller reads the controls, simulates vehicle motion, and times each lap. It sends track and race data over SPI to an iCE40UP5K FPGA, which renders the game on a 640 × 480 VGA display.\nWatch the demo Explore the design"
-  },
-  {
-    "objectID": "index.html#how-to-play",
-    "href": "index.html#how-to-play",
-    "title": "DigiKart",
-    "section": "How to play",
-    "text": "How to play\n\nChoose a track. Move the joystick left or right to select Hairpin, Stepped, or Chicane. Press SW2 to load the track.\nDrive a lap. Squeeze the throttle to accelerate, steer with the joystick, and press the joystick to brake. Cross the checkered line to start the timer, pass the striped checkpoints in order, then cross the finish in the race direction.\nRace your ghost. On the next lap, the ghost replays your fastest run. Checkpoint splits show how far ahead or behind you are. Press SW2 to retry or SW3 to choose another track."
-  },
-  {
     "objectID": "team.html",
     "href": "team.html",
     "title": "About Me",
@@ -49,48 +28,6 @@
     "text": "Acknowledgments\nI would like to thank Professors Spencer and Brake for their guidance throughout E155, Xavier Walter and Jacob Staimpel for their help, and the teaching assistants and classmates for their support."
   },
   {
-    "objectID": "contributions.html",
-    "href": "contributions.html",
-    "title": "My Contributions",
-    "section": "",
-    "text": "My primary responsibility was the STM32 firmware and its integration with the FPGA. Thiven focused on the FPGA rendering and digital display system. We collaborated on the system architecture, communication interface, and hardware integration."
-  },
-  {
-    "objectID": "contributions.html#analog-input-acquisition",
-    "href": "contributions.html#analog-input-acquisition",
-    "title": "My Contributions",
-    "section": "Analog input acquisition",
-    "text": "Analog input acquisition\nI configured the STM32’s peripherals at register level to sample the joystick and throttle reliably at 1 kHz.\n\nConfigured ADC1 for a timer-triggered, 12-bit scan of three analog inputs.\nConfigured circular DMA to transfer the conversion results into memory without polling the ADC for each channel.\nNormalized raw controller values, applied a joystick dead zone, and read the brake switch through GPIO.\nIntegrated the analog throttle signal conditioning with the MCU’s ADC input.\n\n\n\n\nInput\nMCU pin\nADC channel\n\n\n\n\nJoystick X\nPB0\n15\n\n\nJoystick Y\nPB1\n16\n\n\nThrottle\nPA5\n10\n\n\nBrake switch\nPA10\n—\n\n\n\nADC driver · Input processing · Board pin assignments"
-  },
-  {
-    "objectID": "contributions.html#real-time-vehicle-dynamics",
-    "href": "contributions.html#real-time-vehicle-dynamics",
-    "title": "My Contributions",
-    "section": "Real-time vehicle dynamics",
-    "text": "Real-time vehicle dynamics\nI developed the motion and collision logic around a fixed 1 ms timestep. The model integrates steering, acceleration, braking, and coasting into heading, scalar speed, and position. The scalar speed is bounded by the current track surface before the velocity is projected onto the X and Y axes.\n\n\n\nParameter\nValue\n\n\n\n\nMaximum road speed\n187.5 px/s\n\n\nFull-throttle acceleration\n100 px/s²\n\n\nBrake deceleration\n250 px/s²\n\n\nCoasting deceleration\n59.8 px/s²\n\n\nMaximum steering rate\n2.5 rad/s\n\n\nPhysics timestep\n1 ms\n\n\n\nThe firmware checks a 12 × 12-pixel footprint against the map and restores the last valid position on impact. During testing, the longest measured physics update was 26.59 µs, with zero missed updates across a 60,000-update trial.\nVehicle physics source · Timing and accuracy results"
-  },
-  {
-    "objectID": "contributions.html#track-and-race-logic",
-    "href": "contributions.html#track-and-race-logic",
-    "title": "My Contributions",
-    "section": "Track and race logic",
-    "text": "Track and race logic\nI worked on the MCU-side track geometry and race state. Each map consists of 4,800 tiles and a set of ordered checkpoint gates. Direction-sensitive line-crossing tests verify that a player completes the course before accepting a lap.\nThe overall race firmware also records the best lap, calculates checkpoint splits, and replays stored position and heading samples. This enables a time-trial experience with immediate feedback after each checkpoint.\nMap definitions · Race game state · Ghost replay"
-  },
-  {
-    "objectID": "contributions.html#mcufpga-communication-and-integration",
-    "href": "contributions.html#mcufpga-communication-and-integration",
-    "title": "My Contributions",
-    "section": "MCU–FPGA communication and integration",
-    "text": "MCU–FPGA communication and integration\nI worked on the MCU side of the 2.5 MHz SPI interface, which sends selected maps and live race data to the FPGA. The interface separates packet formatting from hardware SPI transfers. Map commands use CRC-16 and status replies, with retries when an acknowledgment expires.\nDuring a race, the MCU publishes display snapshots approximately every 16 ms, while the FPGA independently generates VGA video. This keeps the display workload off the MCU.\nPacket encoding · Map transfer"
-  },
-  {
-    "objectID": "contributions.html#tools-and-skills",
-    "href": "contributions.html#tools-and-skills",
-    "title": "My Contributions",
-    "section": "Tools and skills",
-    "text": "Tools and skills\nEmbedded C · STM32 register-level programming · ADC · DMA · Timers · GPIO · SPI · Numerical integration · SystemVerilog integration · SEGGER Embedded Studio · Lattice Radiant · Questa · Oscilloscope validation · Git"
-  },
-  {
     "objectID": "media.html",
     "href": "media.html",
     "title": "Media",
@@ -110,48 +47,6 @@
     "title": "Media",
     "section": "Finished game",
     "text": "Finished game\n\n\n\nOverall setup — the track selector on the VGA monitor, with the controller and electronics on the bench.\n\n\n\n\n\n\nHardware — the development board, breadboard, and VGA connection.\n\n\n\n\n\nControl box — thumb throttle on the left and steering joystick on the right.\n\n\n\n\n\nHome screen — Stepped is highlighted in the track selector.\n\n\n\n\n\nHairpin\n\n\n\n\n\nStepped\n\n\n\n\n\nChicane"
-  },
-  {
-    "objectID": "results.html",
-    "href": "results.html",
-    "title": "Results",
-    "section": "",
-    "text": "During checkoff, players completed timed laps on all three tracks. Steering, throttle, and braking felt responsive, and the VGA image stayed stable throughout play. A lap counted only after the player passed every checkpoint in order and crossed the finish in the race direction. Finishing returned the car to the start. On the next attempt, players could race their fastest lap’s ghost and see time gained or lost at each checkpoint. Watch the gameplay demo"
-  },
-  {
-    "objectID": "results.html#gameplay",
-    "href": "results.html#gameplay",
-    "title": "Results",
-    "section": "",
-    "text": "During checkoff, players completed timed laps on all three tracks. Steering, throttle, and braking felt responsive, and the VGA image stayed stable throughout play. A lap counted only after the player passed every checkpoint in order and crossed the finish in the race direction. Finishing returned the car to the start. On the next attempt, players could race their fastest lap’s ghost and see time gained or lost at each checkpoint. Watch the gameplay demo"
-  },
-  {
-    "objectID": "results.html#mcu-timing-and-vehicle-motion",
-    "href": "results.html#mcu-timing-and-vehicle-motion",
-    "title": "Results",
-    "section": "MCU timing and vehicle motion",
-    "text": "MCU timing and vehicle motion\nAcross 60,000 gameplay updates, the MCU missed zero updates. The slowest physics calculation took 26.59 µs, about 5.3% of its 500 µs budget. The firmware sends a display update roughly every 16 ms, and the monitor begins a new frame about every 17.5 ms. The physics measurement covers only one part of the delay a player experiences between moving the joystick and seeing the car turn.\nWe checked straight-line motion against the analytical solution. After one second at full throttle from rest, the simulated car traveled 0.050 pixels farther than predicted. In the braking test, it stopped 0.094 pixels short of the predicted distance. The relative distance errors were 0.10% and 0.13%, respectively.\n\n\n\n\n\n\n\n\n\nSimulation check\nExpected\nSimulated\nRelative error\n\n\n\n\nDistance after one second at full throttle\n50.000 px\n50.050 px\n0.10%\n\n\nSpeed after one second at full throttle\n100.000 px/s\n99.999 px/s\n0.001%\n\n\nBraking distance\n70.313 px\n70.219 px\n0.13%"
-  },
-  {
-    "objectID": "results.html#fpga-simulation-waveforms",
-    "href": "results.html#fpga-simulation-waveforms",
-    "title": "Results",
-    "section": "FPGA simulation waveforms",
-    "text": "FPGA simulation waveforms\nThese Questa captures follow two events in the FPGA top-level testbench, from starting the pixel clock to accepting a track selection. Top-level testbench\n\nPixel clock startup\nThe PLL doubles the 12 MHz reference clock to produce the 24 MHz pixel clock. The pixel logic stays in reset until the PLL reports lock and two rising pixel-clock edges have passed. The first vertical-blanking pulse then advances the demo car by four pixels.\n\n\n\nAfter pll_locked rises, reset_pix_n goes high to release reset. At the end of the first vblank_tick, demo_x advances from 0x060 to 0x064.\n\n\n\n\nSPI track selection\nThe testbench sends menu slot 1 over SPI. The last two bytes, 0xC6 and 0x5C, form the packet’s CRC. Once chip select goes high and the received CRC matches the FPGA’s calculation, the receiver accepts the command. The FPGA holds the selection until vertical blanking so the menu highlight can change between frames.\n\n\n\nThe calculated and received CRCs both reach 0xC65C. The command_valid pulse is followed by pending_menu_slot changing from 0 to 1."
-  },
-  {
-    "objectID": "results.html#vga-sync-timing",
-    "href": "results.html#vga-sync-timing",
-    "title": "Results",
-    "section": "VGA sync timing",
-    "text": "VGA sync timing\nThe FPGA uses a 24 MHz pixel clock, 800 clocks per line, and 525 lines per frame. Dividing the pixel clock by 800 gives the horizontal line rate. Dividing that rate by 525 gives the vertical refresh rate. The scope traces below confirm both values.\n\n\n\nSignal\nNominal\nMeasured\n\n\n\n\nHSYNC (line rate)\n30.00 kHz\n29.999 kHz\n\n\nVSYNC (frame rate)\n57.14 Hz\n57.140 Hz\n\n\n\n\n\n\nHorizontal sync (HSYNC). Each pulse marks one scan line. The scope measured 29.999 kHz.\n\n\n\n\n\nVertical sync (VSYNC). Each pulse marks one frame. The scope measured 57.140 Hz."
-  },
-  {
-    "objectID": "results.html#requirements-and-verification",
-    "href": "results.html#requirements-and-verification",
-    "title": "Results",
-    "section": "Requirements and verification",
-    "text": "Requirements and verification\n\n\n\nFeature\nProposal target\nResult\n\n\n\n\nVGA display\n640 × 480 at about 60 frames/s\nStable 640 × 480 output at 57.140 Hz. See VGA sync timing.\n\n\nGraphics\nDraw the track, a 32 × 32 car with eight headings, a lap counter, a timer, and the top three times\nThe track, rotating 32 × 32 sprite, and timer appear during play. The final HUD omits the lap counter. See the leaderboard result below.\n\n\nInput sampling\nSample both joystick axes and the throttle at 1 kHz\nEvery 1 ms, TIM6 triggers an ADC scan and DMA stores all three readings.\n\n\nPhysics update rate\nUpdate at 1 kHz, finish each calculation within 0.5 ms, and miss no updates\nAcross 60,000 updates, the longest calculation took 26.59 µs. No updates were missed.\n\n\nResponsiveness\nShow a visible response within 50 ms in each of 20 trials\nPlayers perceived no delay in more than 20 trials. Average latency was estimated at 27 ms. Individual response times were not measured.\n\n\nVehicle motion\nSteer, accelerate, coast to a stop, and enforce a speed limit in every direction\nThe joystick steers and brakes. The throttle controls acceleration. Releasing it slows the car to a stop, and the speed limit holds at every heading.\n\n\nPhysics accuracy\nKeep position and speed errors within 1% of full scale in one-second straight-line tests\nFrom rest, the simulation reached 50.050 px and 99.999 px/s (predicted: 50.000 px and 100.000 px/s). Braking from top speed took 70.219 px (predicted: 70.313 px).\n\n\nWall collisions\nBlock travel through walls and corners and reduce speed by at least half on impact\nWhen the car’s 12 × 12-pixel collision area hits a wall, the MCU restores its last valid position and sets its speed to zero.\n\n\nLap validation\nCount a lap only after all checkpoints and a finish crossing\nThe game checks crossing order and direction. A valid finish records the lap and returns the car to its starting position.\n\n\nLap timer\nDisplay tenths of a second and keep error within 0.2 s over 60 s\nThe MCU counts milliseconds and the HUD displays hundredths of a second. The checkoff did not quantify drift over 60 s.\n\n\nLeaderboard\nRank the three fastest laps\nWe chose a single-lap time trial. The HUD shows the last and best times, and the fastest lap supplies the ghost and reference splits."
   },
   {
     "objectID": "design.html",
@@ -229,5 +124,110 @@
     "title": "Engineering Challenges & Lessons",
     "section": "Future Improvements",
     "text": "Future Improvements\n\nHardware Integration\nWith the project’s primary emphasis on embedded C and FPGA programming, we used a breadboard-based hardware implementation. A future revision could improve the wiring organization and consolidate the external circuitry onto a custom PCB, producing a more compact, reliable, and professional system.\n\n\nController Ergonomics\nThe current braking mechanism requires the player to press down on the joystick while steering, which can be awkward during gameplay. A dedicated brake button or separate analog brake control would make the controller more intuitive and comfortable to use.\n\n\nVehicle Physics\nThe current collision model stops the vehicle when it encounters a wall. A more realistic model could account for the angle of impact, reduce the vehicle’s speed, and allow it to slide along the wall. This would produce smoother collisions and a more realistic driving experience."
+  },
+  {
+    "objectID": "contributions.html",
+    "href": "contributions.html",
+    "title": "My Contributions",
+    "section": "",
+    "text": "My primary responsibility was the STM32 firmware and its integration with the FPGA. Thiven focused on the FPGA rendering and digital display system. We collaborated on the system architecture, communication interface, and hardware integration."
+  },
+  {
+    "objectID": "contributions.html#analog-input-acquisition",
+    "href": "contributions.html#analog-input-acquisition",
+    "title": "My Contributions",
+    "section": "Analog input acquisition",
+    "text": "Analog input acquisition\nI configured the STM32’s peripherals at register level to sample the joystick and throttle reliably at 1 kHz.\n\nConfigured ADC1 for a timer-triggered, 12-bit scan of three analog inputs.\nConfigured circular DMA to transfer the conversion results into memory without polling the ADC for each channel.\nNormalized raw controller values, applied a joystick dead zone, and read the brake switch through GPIO.\nIntegrated the analog throttle signal conditioning with the MCU’s ADC input.\n\n\n\n\nInput\nMCU pin\nADC channel\n\n\n\n\nJoystick X\nPB0\n15\n\n\nJoystick Y\nPB1\n16\n\n\nThrottle\nPA5\n10\n\n\nBrake switch\nPA10\n—\n\n\n\nADC driver · Input processing · Board pin assignments"
+  },
+  {
+    "objectID": "contributions.html#real-time-vehicle-dynamics",
+    "href": "contributions.html#real-time-vehicle-dynamics",
+    "title": "My Contributions",
+    "section": "Real-time vehicle dynamics",
+    "text": "Real-time vehicle dynamics\nI developed the motion and collision logic around a fixed 1 ms timestep. The model integrates steering, acceleration, braking, and coasting into heading, scalar speed, and position. The scalar speed is bounded by the current track surface before the velocity is projected onto the X and Y axes.\n\n\n\nParameter\nValue\n\n\n\n\nMaximum road speed\n187.5 px/s\n\n\nFull-throttle acceleration\n100 px/s²\n\n\nBrake deceleration\n250 px/s²\n\n\nCoasting deceleration\n59.8 px/s²\n\n\nMaximum steering rate\n2.5 rad/s\n\n\nPhysics timestep\n1 ms\n\n\n\nThe firmware checks a 12 × 12-pixel footprint against the map and restores the last valid position on impact. During testing, the longest measured physics update was 26.59 µs, with zero missed updates across a 60,000-update trial.\nVehicle physics source · Timing and accuracy results"
+  },
+  {
+    "objectID": "contributions.html#track-and-race-logic",
+    "href": "contributions.html#track-and-race-logic",
+    "title": "My Contributions",
+    "section": "Track and race logic",
+    "text": "Track and race logic\nI worked on the MCU-side track geometry and race state. Each map consists of 4,800 tiles and a set of ordered checkpoint gates. Direction-sensitive line-crossing tests verify that a player completes the course before accepting a lap.\nThe overall race firmware also records the best lap, calculates checkpoint splits, and replays stored position and heading samples. This enables a time-trial experience with immediate feedback after each checkpoint.\nMap definitions · Race game state · Ghost replay"
+  },
+  {
+    "objectID": "contributions.html#mcufpga-communication-and-integration",
+    "href": "contributions.html#mcufpga-communication-and-integration",
+    "title": "My Contributions",
+    "section": "MCU–FPGA communication and integration",
+    "text": "MCU–FPGA communication and integration\nI worked on the MCU side of the 2.5 MHz SPI interface, which sends selected maps and live race data to the FPGA. The interface separates packet formatting from hardware SPI transfers. Map commands use CRC-16 and status replies, with retries when an acknowledgment expires.\nDuring a race, the MCU publishes display snapshots approximately every 16 ms, while the FPGA independently generates VGA video. This keeps the display workload off the MCU.\nPacket encoding · Map transfer"
+  },
+  {
+    "objectID": "contributions.html#tools-and-skills",
+    "href": "contributions.html#tools-and-skills",
+    "title": "My Contributions",
+    "section": "Tools and skills",
+    "text": "Tools and skills\nEmbedded C · STM32 register-level programming · ADC · DMA · Timers · GPIO · SPI · Numerical integration · SystemVerilog integration · SEGGER Embedded Studio · Lattice Radiant · Questa · Oscilloscope validation · Git"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "DigiKart",
+    "section": "",
+    "text": "DigiKart is a 2D time-trial racing game developed over six weeks by Anirudh Gupta and Thiven Anderson as their final project for the E155 Microprocessors course. Players steer with a joystick, control speed with an analog throttle, and race their fastest lap’s ghost on one of three tracks. An STM32L432KC microcontroller reads the controls, simulates vehicle motion, and times each lap. It sends track and race data over SPI to an iCE40UP5K FPGA, which renders the game on a 640 × 480 VGA display.\nWatch the demo Explore the design"
+  },
+  {
+    "objectID": "index.html#abstract",
+    "href": "index.html#abstract",
+    "title": "DigiKart",
+    "section": "",
+    "text": "DigiKart is a 2D time-trial racing game developed over six weeks by Anirudh Gupta and Thiven Anderson as their final project for the E155 Microprocessors course. Players steer with a joystick, control speed with an analog throttle, and race their fastest lap’s ghost on one of three tracks. An STM32L432KC microcontroller reads the controls, simulates vehicle motion, and times each lap. It sends track and race data over SPI to an iCE40UP5K FPGA, which renders the game on a 640 × 480 VGA display.\nWatch the demo Explore the design"
+  },
+  {
+    "objectID": "index.html#how-to-play",
+    "href": "index.html#how-to-play",
+    "title": "DigiKart",
+    "section": "How to play",
+    "text": "How to play\n\nChoose a track. Move the joystick left or right to select Hairpin, Stepped, or Chicane. Press SW2 to load the track.\nDrive a lap. Squeeze the throttle to accelerate, steer with the joystick, and press the joystick to brake. Cross the checkered line to start the timer, pass the striped checkpoints in order, then cross the finish in the race direction.\nRace your ghost. On the next lap, the ghost replays your fastest run. Checkpoint splits show how far ahead or behind you are. Press SW2 to retry or SW3 to choose another track."
+  },
+  {
+    "objectID": "results.html",
+    "href": "results.html",
+    "title": "Results",
+    "section": "",
+    "text": "During checkoff, players completed timed laps on all three tracks. Steering, throttle, and braking felt responsive, and the VGA image stayed stable throughout play. A lap counted only after the player passed every checkpoint in order and crossed the finish in the race direction. Finishing returned the car to the start. On the next attempt, players could race their fastest lap’s ghost and see time gained or lost at each checkpoint. Watch the gameplay demo"
+  },
+  {
+    "objectID": "results.html#gameplay",
+    "href": "results.html#gameplay",
+    "title": "Results",
+    "section": "",
+    "text": "During checkoff, players completed timed laps on all three tracks. Steering, throttle, and braking felt responsive, and the VGA image stayed stable throughout play. A lap counted only after the player passed every checkpoint in order and crossed the finish in the race direction. Finishing returned the car to the start. On the next attempt, players could race their fastest lap’s ghost and see time gained or lost at each checkpoint. Watch the gameplay demo"
+  },
+  {
+    "objectID": "results.html#mcu-timing-and-vehicle-motion",
+    "href": "results.html#mcu-timing-and-vehicle-motion",
+    "title": "Results",
+    "section": "MCU timing and vehicle motion",
+    "text": "MCU timing and vehicle motion\nAcross 60,000 gameplay updates, the MCU missed zero updates. The slowest physics calculation took 26.59 µs, about 5.3% of its 500 µs budget. The firmware sends a display update roughly every 16 ms, and the monitor begins a new frame about every 17.5 ms. The physics measurement covers only one part of the delay a player experiences between moving the joystick and seeing the car turn.\nWe checked straight-line motion against the analytical solution. After one second at full throttle from rest, the simulated car traveled 0.050 pixels farther than predicted. In the braking test, it stopped 0.094 pixels short of the predicted distance. The relative distance errors were 0.10% and 0.13%, respectively.\n\n\n\n\n\n\n\n\n\nSimulation check\nExpected\nSimulated\nRelative error\n\n\n\n\nDistance after one second at full throttle\n50.000 px\n50.050 px\n0.10%\n\n\nSpeed after one second at full throttle\n100.000 px/s\n99.999 px/s\n0.001%\n\n\nBraking distance\n70.313 px\n70.219 px\n0.13%"
+  },
+  {
+    "objectID": "results.html#fpga-simulation-waveforms",
+    "href": "results.html#fpga-simulation-waveforms",
+    "title": "Results",
+    "section": "FPGA simulation waveforms",
+    "text": "FPGA simulation waveforms\nThese Questa captures follow two events in the FPGA top-level testbench, from starting the pixel clock to accepting a track selection. Top-level testbench\n\nPixel clock startup\nThe PLL doubles the 12 MHz reference clock to produce the 24 MHz pixel clock. The pixel logic stays in reset until the PLL reports lock and two rising pixel-clock edges have passed. The first vertical-blanking pulse then advances the demo car by four pixels.\n\n\n\nAfter pll_locked rises, reset_pix_n goes high to release reset. At the end of the first vblank_tick, demo_x advances from 0x060 to 0x064.\n\n\n\n\nSPI track selection\nThe testbench sends menu slot 1 over SPI. The last two bytes, 0xC6 and 0x5C, form the packet’s CRC. Once chip select goes high and the received CRC matches the FPGA’s calculation, the receiver accepts the command. The FPGA holds the selection until vertical blanking so the menu highlight can change between frames.\n\n\n\nThe calculated and received CRCs both reach 0xC65C. The command_valid pulse is followed by pending_menu_slot changing from 0 to 1."
+  },
+  {
+    "objectID": "results.html#vga-sync-timing",
+    "href": "results.html#vga-sync-timing",
+    "title": "Results",
+    "section": "VGA sync timing",
+    "text": "VGA sync timing\nThe FPGA uses a 24 MHz pixel clock, 800 clocks per line, and 525 lines per frame. Dividing the pixel clock by 800 gives the horizontal line rate. Dividing that rate by 525 gives the vertical refresh rate. The scope traces below confirm both values.\n\n\n\nSignal\nNominal\nMeasured\n\n\n\n\nHSYNC (line rate)\n30.00 kHz\n29.999 kHz\n\n\nVSYNC (frame rate)\n57.14 Hz\n57.140 Hz\n\n\n\n\n\n\nHorizontal sync (HSYNC). Each pulse marks one scan line. The scope measured 29.999 kHz.\n\n\n\n\n\nVertical sync (VSYNC). Each pulse marks one frame. The scope measured 57.140 Hz."
+  },
+  {
+    "objectID": "results.html#requirements-and-verification",
+    "href": "results.html#requirements-and-verification",
+    "title": "Results",
+    "section": "Requirements and verification",
+    "text": "Requirements and verification\n\n\n\nFeature\nProposal target\nResult\n\n\n\n\nVGA display\n640 × 480 at about 60 frames/s\nStable 640 × 480 output at 57.140 Hz. See VGA sync timing.\n\n\nGraphics\nDraw the track, a 32 × 32 car with eight headings, a lap counter, a timer, and the top three times\nThe track, rotating 32 × 32 sprite, and timer appear during play. The final HUD omits the lap counter. See the leaderboard result below.\n\n\nInput sampling\nSample both joystick axes and the throttle at 1 kHz\nEvery 1 ms, TIM6 triggers an ADC scan and DMA stores all three readings.\n\n\nPhysics update rate\nUpdate at 1 kHz, finish each calculation within 0.5 ms, and miss no updates\nAcross 60,000 updates, the longest calculation took 26.59 µs. No updates were missed.\n\n\nResponsiveness\nShow a visible response within 50 ms in each of 20 trials\nPlayers perceived no delay in more than 20 trials. Average latency was estimated at 27 ms. Individual response times were not measured.\n\n\nVehicle motion\nSteer, accelerate, coast to a stop, and enforce a speed limit in every direction\nThe joystick steers and brakes. The throttle controls acceleration. Releasing it slows the car to a stop, and the speed limit holds at every heading.\n\n\nPhysics accuracy\nKeep position and speed errors within 1% of full scale in one-second straight-line tests\nFrom rest, the simulation reached 50.050 px and 99.999 px/s (predicted: 50.000 px and 100.000 px/s). Braking from top speed took 70.219 px (predicted: 70.313 px).\n\n\nWall collisions\nBlock travel through walls and corners and reduce speed by at least half on impact\nWhen the car’s 12 × 12-pixel collision area hits a wall, the MCU restores its last valid position and sets its speed to zero.\n\n\nLap validation\nCount a lap only after all checkpoints and a finish crossing\nThe game checks crossing order and direction. A valid finish records the lap and returns the car to its starting position.\n\n\nLap timer\nDisplay tenths of a second and keep error within 0.2 s over 60 s\nThe MCU counts milliseconds and the HUD displays hundredths of a second. The checkoff did not quantify drift over 60 s.\n\n\nLeaderboard\nRank the three fastest laps\nWe chose a single-lap time trial. The HUD shows the last and best times, and the fastest lap supplies the ghost and reference splits."
   }
 ]

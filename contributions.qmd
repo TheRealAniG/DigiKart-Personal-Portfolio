@@ -1,0 +1,60 @@
+---
+title: "My Contributions"
+---
+
+My primary responsibility was the STM32 firmware and its integration with the FPGA. Thiven focused on the FPGA rendering and digital display system. We collaborated on the system architecture, communication interface, and hardware integration.
+
+## Analog input acquisition
+
+I configured the STM32’s peripherals at register level to sample the joystick and throttle reliably at 1 kHz.
+
+- Configured ADC1 for a timer-triggered, 12-bit scan of three analog inputs.
+- Configured circular DMA to transfer the conversion results into memory without polling the ADC for each channel.
+- Normalized raw controller values, applied a joystick dead zone, and read the brake switch through GPIO.
+- Integrated the analog throttle signal conditioning with the MCU’s ADC input.
+
+| Input | MCU pin | ADC channel |
+| --- | --- | ---: |
+| Joystick X | PB0 | 15 |
+| Joystick Y | PB1 | 16 |
+| Throttle | PA5 | 10 |
+| Brake switch | PA10 | — |
+
+[ADC driver](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/STM32L432KC_ADC.c) · [Input processing](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/InputProcessing.c) · [Board pin assignments](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/BoardPins.h)
+
+## Real-time vehicle dynamics
+
+I developed the motion and collision logic around a fixed 1 ms timestep. The model integrates steering, acceleration, braking, and coasting into heading, scalar speed, and position. The scalar speed is bounded by the current track surface before the velocity is projected onto the X and Y axes.
+
+| Parameter | Value |
+| --- | ---: |
+| Maximum road speed | 187.5 px/s |
+| Full-throttle acceleration | 100 px/s² |
+| Brake deceleration | 250 px/s² |
+| Coasting deceleration | 59.8 px/s² |
+| Maximum steering rate | 2.5 rad/s |
+| Physics timestep | 1 ms |
+
+The firmware checks a 12 × 12-pixel footprint against the map and restores the last valid position on impact. During testing, the longest measured physics update was 26.59 µs, with zero missed updates across a 60,000-update trial.
+
+[Vehicle physics source](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/VehiclePhysics.c) · [Timing and accuracy results](results.qmd#mcu-timing-and-vehicle-motion)
+
+## Track and race logic
+
+I worked on the MCU-side track geometry and race state. Each map consists of 4,800 tiles and a set of ordered checkpoint gates. Direction-sensitive line-crossing tests verify that a player completes the course before accepting a lap.
+
+The overall race firmware also records the best lap, calculates checkpoint splits, and replays stored position and heading samples. This enables a time-trial experience with immediate feedback after each checkpoint.
+
+[Map definitions](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/RaceMap.c) · [Race game state](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/RaceGame.c) · [Ghost replay](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/GhostLap.c)
+
+## MCU–FPGA communication and integration
+
+I worked on the MCU side of the 2.5 MHz SPI interface, which sends selected maps and live race data to the FPGA. The interface separates packet formatting from hardware SPI transfers. Map commands use CRC-16 and status replies, with retries when an acknowledgment expires.
+
+During a race, the MCU publishes display snapshots approximately every 16 ms, while the FPGA independently generates VGA video. This keeps the display workload off the MCU.
+
+[Packet encoding](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/FpgaLink.c) · [Map transfer](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/MapTransfer.c)
+
+## Tools and skills
+
+Embedded C · STM32 register-level programming · ADC · DMA · Timers · GPIO · SPI · Numerical integration · SystemVerilog integration · SEGGER Embedded Studio · Lattice Radiant · Questa · Oscilloscope validation · Git

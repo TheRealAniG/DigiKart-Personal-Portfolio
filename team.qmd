@@ -13,7 +13,7 @@ I am a senior engineering student at Harvey Mudd College with an emphasis in ele
 
 My engineering experience includes aerospace internships and hands-on projects that combine electrical hardware with software. At Blue Origin, I developed a modular radiation effects test system, gaining experience in component selection, PCB design, testing, and software integration. DigiKart gave me the opportunity to apply those system-level engineering skills to real-time embedded firmware and FPGA integration.
 
-I also competed for three years on the Claremont-Mudd-Scripps men's tennis team. I enjoy playing tennis, listening to music, watching movies, and exploring new food.
+I competed for three years on the Claremont-Mudd-Scripps men's tennis team. I enjoy playing tennis, listening to music, watching movies, and exploring new food.
 
 [LinkedIn](https://www.linkedin.com/in/anirudhgupta2/){.report-button} [GitHub](https://github.com/TheRealAniG){.report-button}
 :::
